@@ -1,0 +1,111 @@
+{
+ "charts": [
+  {
+   "chart_name": "Delivery Status",
+   "label": "Delivery Status"
+  }
+ ],
+ "creation": "2024-01-01 00:00:00.000000",
+ "developer_mode_only": 0,
+ "disable_user_customization": 0,
+ "doctype": "Workspace",
+ "extends_another_page": 0,
+ "hide_custom": 0,
+ "icon": "truck",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Fleet Management",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Orders",
+   "link_type": "DocType",
+   "link_to": "Delivery Order",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tracking",
+   "link_type": "DocType", 
+   "link_to": "Shipment Tracking",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Riders",
+   "link_type": "DocType",
+   "link_to": "Rider", 
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Courier Partners",
+   "link_type": "DocType",
+   "link_to": "Courier Partner",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Logistics Hubs",
+   "link_type": "DocType",
+   "link_to": "Logistics Hub",
+   "type": "Link"
+  }
+ ],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Management",
+ "name": "Fleet Management",
+ "number_cards": [
+  {
+   "aggregate_function_based_on": "",
+   "color": "Blue",
+   "filters_json": "{\"status\": \"Pending\"}",
+   "function": "Count",
+   "is_public": 0,
+   "label": "Pending Deliveries",
+   "link_to": "Delivery Order",
+   "show_percentage_stats": 1,
+   "stats_time_interval": "Daily"
+  },
+  {
+   "aggregate_function_based_on": "",
+   "color": "Green", 
+   "filters_json": "{\"status\": \"Delivered\"}",
+   "function": "Count",
+   "is_public": 0,
+   "label": "Delivered Today",
+   "link_to": "Delivery Order",
+   "show_percentage_stats": 1,
+   "stats_time_interval": "Daily"
+  },
+  {
+   "aggregate_function_based_on": "cod_amount",
+   "color": "Orange",
+   "filters_json": "{\"status\": \"Delivered\", \"payment_method\": \"COD\"}",
+   "function": "Sum",
+   "is_public": 0,
+   "label": "COD Outstanding",
+   "link_to": "Delivery Order",
+   "show_percentage_stats": 0,
+   "stats_time_interval": "Daily"
+  }
+ ],
+ "owner": "Administrator",
+ "pin_to_bottom": 0,
+ "pin_to_top": 0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "format": "{} Open",
+   "label": "New Delivery Order",
+   "link_to": "Delivery Order",
+   "type": "DocType"
+  }
+ ]
+}

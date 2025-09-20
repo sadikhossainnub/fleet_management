@@ -43,7 +43,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Delivery Order" : "public/js/delivery_order.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -83,7 +83,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "fleet_management.install.before_install"
-# after_install = "fleet_management.install.after_install"
+after_install = "fleet_management.fleet_management.install.after_install"
 
 # Uninstallation
 # ------------
@@ -137,34 +137,23 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Sales Order": {
+		"on_submit": "fleet_management.utils.sales_order.create_delivery_order"
+	}
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"fleet_management.tasks.all"
-# 	],
-# 	"daily": [
-# 		"fleet_management.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"fleet_management.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"fleet_management.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"fleet_management.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"hourly": [
+		"fleet_management.tasks.sync_courier_status"
+	],
+	"daily": [
+		"fleet_management.tasks.cleanup_old_tracking"
+	]
+}
 
 # Testing
 # -------
